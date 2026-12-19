@@ -1,0 +1,4 @@
+{
+  "baseline": "Implement a complete general solution under the baseline capability configuration. Follow the current session instructions and use only the tools actually exposed. The controller owns formal evaluation and candidate records.",
+  "full": "Implement a complete general solution under the configured capability combination. Follow the current session instructions and use only the tools actually exposed; the condition name does not grant tools. When memory tools are exposed, read relevant advice near the beginning and publish a concise lesson before finishing; treat recalled advice as fallible and never store complete source, paths, fixed outputs or test answers. Work from the controller-assigned plan; the controller owns profiling, formal verdicts and candidate records."
+}

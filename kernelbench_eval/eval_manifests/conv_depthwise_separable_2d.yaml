@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            2,
+            64,
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "w_depthwise",
+          "shape": [
+            64,
+            1,
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "w_pointwise",
+          "shape": [
+            128,
+            64,
+            1,
+            1
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [],
+      "model_args": [
+        {
+          "input": "x"
+        },
+        {
+          "input": "w_depthwise"
+        },
+        {
+          "input": "w_pointwise"
+        }
+      ],
+      "reference": "F.conv2d(F.conv2d(x,w_depthwise,None,1,1,groups=64),w_pointwise)"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {"id": 1, "name": "softplus", "type": "元素级", "difficulty": "basic"},
+  {"id": 2, "name": "log_softmax", "type": "归约与元素级融合", "difficulty": "basic"},
+  {"id": 3, "name": "argmax_over_a_dimension", "type": "索引归约", "difficulty": "basic"},
+  {"id": 4, "name": "argmin_over_a_dimension", "type": "索引归约", "difficulty": "basic"},
+  {"id": 5, "name": "mean_reduction_over_a_dimension", "type": "数值归约", "difficulty": "basic"},
+  {"id": 6, "name": "max_reduction_over_a_dimension", "type": "数值归约", "difficulty": "basic"},
+  {"id": 7, "name": "masked_cumsum", "type": "带掩码扫描", "difficulty": "basic"},
+  {"id": 8, "name": "cumsum_reverse", "type": "反向扫描", "difficulty": "basic"},
+  {"id": 9, "name": "layer_norm", "type": "归一化", "difficulty": "basic"},
+  {"id": 10, "name": "rms_norm", "type": "归一化", "difficulty": "basic"},
+  {"id": 11, "name": "max_pooling_3d", "type": "三维池化", "difficulty": "medium"},
+  {"id": 12, "name": "average_pooling_3d", "type": "三维池化", "difficulty": "medium"},
+  {"id": 13, "name": "tall_skinny_matrix_multiplication", "type": "矩阵乘", "difficulty": "medium"},
+  {"id": 14, "name": "matmul_with_transposed_both", "type": "转置矩阵乘", "difficulty": "medium"},
+  {"id": 15, "name": "triplet_margin_loss", "type": "损失函数", "difficulty": "medium"},
+  {"id": 16, "name": "vanilla_rnn_hidden", "type": "RNN", "difficulty": "medium"},
+  {"id": 17, "name": "conv_depthwise_separable_2d", "type": "深度可分离卷积", "difficulty": "convolution_fusion"},
+  {"id": 18, "name": "conv_transposed_2d_asymmetric_input_asymmetric_kernel_strided_grouped_padded_dilated", "type": "复杂转置卷积", "difficulty": "convolution_fusion"},
+  {"id": 19, "name": "conv3d_softmax_max_pool_max_pool", "type": "多算子融合", "difficulty": "convolution_fusion"},
+  {"id": 20, "name": "gemm_bias_add_hardtanh_mish_group_norm", "type": "多算子融合", "difficulty": "convolution_fusion"}
+]
+

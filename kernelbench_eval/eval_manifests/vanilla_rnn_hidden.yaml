@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            8,
+            2,
+            32
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "h0",
+          "shape": [
+            2,
+            16
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "w_i2h",
+          "shape": [
+            16,
+            48
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "b_i2h",
+          "shape": [
+            16
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "w_h2o",
+          "shape": [
+            8,
+            16
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "b_h2o",
+          "shape": [
+            8
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [],
+      "model_args": [
+        {
+          "input": "x"
+        },
+        {
+          "input": "h0"
+        },
+        {
+          "input": "w_i2h"
+        },
+        {
+          "input": "b_i2h"
+        },
+        {
+          "input": "w_h2o"
+        },
+        {
+          "input": "b_h2o"
+        }
+      ],
+      "reference": "torch.stack([((torch.tanh(torch.cat([x[t], h0], dim=-1) @ w_i2h.t() + b_i2h)) @ w_h2o.t() + b_h2o) for t in range(x.shape[0])], dim=0)"
+    }
+  ]
+}

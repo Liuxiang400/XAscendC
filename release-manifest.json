@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-21",
+  "status": "source_release",
+  "framework": {
+    "repository": "https://github.com/Liuxiang400/XAscendC",
+    "audited_base_commit": "44e071a94f7b56589879cf39fbe290bd5e694303",
+    "package_version": "0.3.0",
+    "installation": "fresh public snapshot; record actual HEAD and dirty patch/content identity",
+    "source_tag": null,
+    "source_commit_lookup": "git rev-parse HEAD"
+  },
+  "dependencies": {
+    "cann_bench": {
+      "staged_harness_repository": "https://github.com/Liuxiang400/cann-bench",
+      "staged_harness_branch": "ascendc-exp",
+      "staged_harness_setup_pin": "ba5d7f9b740de83286cd54e0cfa17c301c817590",
+      "setup_pin_basis": "anonymous public Git clone at exact commit and separate codeload archive with matching commit header",
+      "argmax_repair_source_commit": "dfbb2510c85e4c498b09682fc7a10c1b7dcdbf5f",
+      "argmax_checker_path": "src/kernel_eval/eval/index_check.py",
+      "argmax_checker_sha256": "6593c92f3a1ba219154c006a6a6cdd463d2b52a7f3aadbe0f449b2343fddbba6",
+      "argmax_device_evidence": "7 retained candidates, official-tasks 1.1.2, rl-eval/910B2, posthoc; a private staged harness contained the corrected file",
+      "public_combined_staged_harness_commit": null,
+      "bare_repair_commit_is_staged_harness": false,
+      "staged_base_git_tree": "1b943d652133f081ad06041150c9f5a2748ad182",
+      "repair_patch_path": "release/cannbench-argmax-index.patch",
+      "repair_patch_sha256": "35e1a9455eba7f3712d56c25de834e8a385133830a973051dd215c59d2994e79",
+      "patched_git_tree": "abe5fc01e392fde412a5baf4e4db950f479e07e5",
+      "patched_paths": [
+        "src/kernel_eval/eval/index_check.py",
+        "tests/ut/test_index_check.py"
+      ],
+      "public_base_anonymous_clone_verified": true
+    },
+    "codex_cli": {
+      "version": "0.162.1",
+      "model": "user/provider selected; record exact model and effort"
+    }
+  },
+  "reference_environment": {
+    "os": "Linux",
+    "architecture": "aarch64",
+    "python": "3.11",
+    "npu": "Ascend 910B2",
+    "cann": "8.3.RC2",
+    "torch": "2.10.0",
+    "torch_npu": "2.10.0",
+    "node_major": 22,
+    "evaluation": "host_staged_eval",
+    "agent_isolation": "Landlock"
+  },
+  "task_snapshot": {
+    "schema_version": 1,
+    "slug": "official-tasks",
+    "version": "1.1.2",
+    "hardware": "910b2",
+    "archive": "official-tasks-1.1.2.tar.gz",
+    "archive_sha256": "584cd8c4a105661ffe1fe1e600d800c5661d106bdcb147afd87215df39547b68",
+    "lock_sha256": "73c9f79b732e0ed3d6a6be35307fb80735a618aabecd5fb1045f22ca359a12be",
+    "operator_count": 53,
+    "case_count": 1060,
+    "tasks_tree_sha256": "07e2101ec7bc64925c23e880ab73e843868b206b04bff9327c7597543fc43be1",
+    "metadata_sha256": "e6d942f1900c21ee700d9727ae894b0421c92f4a9fe66310175f515782c6e678",
+    "provenance": {
+      "original_lock": "ascend-910b2-host lock preserved in baseline-full-20261020/task-lock.json",
+      "reference_download_url": "https://cannbench.com/api/benchmarks/official-tasks/reference?version=1.1.2",
+      "reference_download_sha256": "f14ae26186b25c5e9b122e9f84e94db46bd989c174fc3faea9da20b8332fe044",
+      "metadata_git_commit": "6027d1131cbf18bd5d89c8f542a6ba13bd34c9e7",
+      "metadata_git_path": "tasks/metadata/910b2.json",
+      "verification": "Reassembled task tree and metadata match the unmodified original lock hashes exactly. ZIP container bytes differ from the original download."
+    }
+  },
+  "experience_memory": {
+    "active_backend": "skillbook",
+    "supported_backends": [
+      "skillbook",
+      "canonical"
+    ],
+    "controller_support": "mcts_only",
+    "legacy_reme_status": "retired_in_v0.3.0",
+    "historical_v0_2_0_snapshot": {
+      "path": "reme_memory/snapshot-20261022.tar.gz",
+      "status": "retired_and_absent_in_v0.3.0",
+      "note": "historical v0.2.0 audit reference only; fresh Skillbook campaigns start from an empty memory.skillbook.memory_root"
+    }
+  },
+  "acceptance": {
+    "fresh_host_end_to_end_for_current_tree": false,
+    "standalone_wheel_with_runtime_resources": false,
+    "historical_v0_2_0_local_device_free_checks": {
+      "applies_to_revision": "v0.2.0",
+      "validates_current_tree": false,
+      "date": "2026-11-05",
+      "platform": "macOS arm64",
+      "python": "3.11.14",
+      "source": "clean local v0.2.0 base clone with release metadata/docs overlay",
+      "checks": [
+        "offline editable install .[dev]",
+        "check-config",
+        "restore-tasks / catalog (53 / 1060) / prepare Exp",
+        "verify archived ReMe and restore 3569 notes without JSONL (ReMe retired in v0.3.0)"
+      ],
+      "harness_for_task_materialization_only": "dfbb2510c85e4c498b09682fc7a10c1b7dcdbf5f",
+      "model_calls": 0,
+      "npu_evaluations": 0
+    },
+    "historical_v0_2_0_public_base_plus_local_patch": {
+      "applies_to_revision": "v0.2.0",
+      "validates_current_tree": false,
+      "date": "2026-11-05",
+      "platform": "macOS arm64, Python 3.11.14, torch 2.10.0 CPU",
+      "fixed_index_tests": 48,
+      "index_controls_pre_fix": {
+        "passed": 28,
+        "failed": 20
+      },
+      "related_cpu_tests_passed": 131,
+      "case15_shape_control": "reference accepted; all-zero rejected by gather",
+      "public_composite_workspace_prepares": [
+        "Exp",
+        "ArgMax"
+      ],
+      "staged_cli_flags": [
+        "--stage",
+        "--handoff-dir",
+        "--wheel",
+        "--case-ids",
+        "--stage-progress",
+        "--no-merge"
+      ],
+      "npu_evaluations": 0
+    },
+    "pending_target_host_checks": [
+      "verify prepared runtime and Landlock isolation on the v0.3.0 release revision",
+      "run bounded formal evaluation for a generated candidate on Linux/910B2",
+      "verify interrupted-run recovery, Skillbook publication/recall (when enabled), and budget accounting on that host"
+    ]
+  },
+  "release_note": "Public snapshot differs from historical audited source; diagnostic profiler not distributed. Historical validation does not establish current-tree device correctness."
+}

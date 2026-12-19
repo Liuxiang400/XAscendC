@@ -1,0 +1,21 @@
+{
+  "mcts": {
+    "min_family_candidates": 3,
+    "planner_max_families": 3,
+    "mechanism_ledger_enabled": true,
+    "virtual_child_enabled": true,
+    "virtual_child_policy": "uct",
+    "virtual_child_bonus": 0.0,
+    "select_beta": 0.0,
+    "select_gamma": 0.0,
+    "exploit_best_fraction": 0.0,
+    "repair_best_fraction": 0.0,
+    "epoch_depth_enabled": false,
+    "max_children_per_node": 0,
+    "max_depth": 0,
+    "failed_terminal_min_repair_children": 3,
+    "reward_mode": "bounded",
+    "candidates_per_iteration": 2,
+    "max_profile_collections_per_planning": 1
+  }
+}

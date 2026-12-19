@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            16,
+            256
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "weight",
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "lin_bias",
+          "shape": [
+            256
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "bias",
+          "shape": [
+            256
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "gn_gamma",
+          "shape": [
+            256
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "gn_beta",
+          "shape": [
+            256
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [
+        256,
+        256,
+        [
+          256
+        ],
+        16
+      ],
+      "model_args": [
+        {
+          "input": "x"
+        },
+        {
+          "input": "weight"
+        },
+        {
+          "input": "lin_bias"
+        },
+        {
+          "input": "bias"
+        },
+        {
+          "input": "gn_gamma"
+        },
+        {
+          "input": "gn_beta"
+        }
+      ],
+      "reference": "F.group_norm(F.mish(F.hardtanh(F.linear(x,weight,lin_bias)+bias)),16,gn_gamma,gn_beta)"
+    }
+  ]
+}

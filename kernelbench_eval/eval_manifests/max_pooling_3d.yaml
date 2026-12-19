@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            2,
+            4,
+            16,
+            16,
+            16
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [
+        3,
+        2,
+        1
+      ],
+      "model_args": [
+        {
+          "input": "x"
+        }
+      ],
+      "reference": "F.max_pool3d(x, 3, 2, 1)"
+    }
+  ]
+}

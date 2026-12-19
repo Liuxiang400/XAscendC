@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the software and report the exact Git revision and evaluated dependencies."
+type: software
+title: "XAscendC: Ascend C operator generation and evaluation framework"
+authors:
+  - name: "AscendC Exp Team"
+repository-code: "https://github.com/Liuxiang400/XAscendC"
+license: MIT

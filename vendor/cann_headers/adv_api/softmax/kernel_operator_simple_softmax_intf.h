@@ -1,0 +1,1 @@
+../activation/kernel_operator_simple_softmax_intf.h

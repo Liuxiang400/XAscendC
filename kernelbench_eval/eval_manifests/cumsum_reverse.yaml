@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            32,
+            127
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [
+        1
+      ],
+      "model_args": [
+        {
+          "input": "x"
+        }
+      ],
+      "reference": "torch.cumsum(x.flip(1), dim=1).flip(1)"
+    }
+  ]
+}

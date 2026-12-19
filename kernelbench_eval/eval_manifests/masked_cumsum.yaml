@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            32,
+            127
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "mask",
+          "shape": [
+            32,
+            127
+          ],
+          "dtype": "bool",
+          "distribution": "bernoulli"
+        }
+      ],
+      "attrs": {},
+      "model_init": [],
+      "model_args": [
+        {
+          "input": "x"
+        },
+        {
+          "input": "mask"
+        },
+        {
+          "literal": 1
+        }
+      ],
+      "reference": "torch.cumsum(x * mask, dim=1)"
+    }
+  ]
+}

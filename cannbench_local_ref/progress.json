@@ -1,0 +1,487 @@
+{
+  "attempted_all": true,
+  "all_measured": false,
+  "expected": 1060,
+  "measured": 1047,
+  "failed": 13,
+  "not_run": 0,
+  "operators": [
+    {
+      "operator": "level1/exp",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.6655924406508439
+    },
+    {
+      "operator": "level1/foreach_addcdiv_scalar",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.8950442422184892
+    },
+    {
+      "operator": "level1/foreach_norm",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.9199880258698877
+    },
+    {
+      "operator": "level1/gelu",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.9381214670396183
+    },
+    {
+      "operator": "level1/masked_scale",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.8813831437422799
+    },
+    {
+      "operator": "level1/mish",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.0085378434465482
+    },
+    {
+      "operator": "level1/sigmoid",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.8766080331935705
+    },
+    {
+      "operator": "level1/swi_glu",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.3018376242169114
+    },
+    {
+      "operator": "level2/apply_adam_w",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.8985048633212738
+    },
+    {
+      "operator": "level2/apply_rotary_pos_emb",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 2.2124631801337946
+    },
+    {
+      "operator": "level2/arg_max",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 2.793082515814752
+    },
+    {
+      "operator": "level2/cross_entropy_loss",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 3.127150482718191
+    },
+    {
+      "operator": "level2/cummin",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 63.549483735731485
+    },
+    {
+      "operator": "level2/dynamic_quant",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.169258587617835
+    },
+    {
+      "operator": "level2/gather",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 6.166178507460883
+    },
+    {
+      "operator": "level2/gcd",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 31.378006952049546
+    },
+    {
+      "operator": "level2/grid_sampler_3d",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 4.901255614970988
+    },
+    {
+      "operator": "level2/group_norm",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.2891984630527822
+    },
+    {
+      "operator": "level2/maximum",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.9474932829434464
+    },
+    {
+      "operator": "level2/resize_bilinear",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 2.0422643408126784
+    },
+    {
+      "operator": "level2/rms_norm",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.0885065559794924
+    },
+    {
+      "operator": "level2/scatter",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 5.490934188397237
+    },
+    {
+      "operator": "level2/softmax",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.2604853681501638
+    },
+    {
+      "operator": "level2/unsorted_segment_sum",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 6.042720117870636
+    },
+    {
+      "operator": "level3/adaptive_avg_pool_3d",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 3.4209408268703756
+    },
+    {
+      "operator": "level3/add_rms_norm_dynamic_quant",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.085511177172538
+    },
+    {
+      "operator": "level3/conv_2d",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.5422888908216195
+    },
+    {
+      "operator": "level3/conv_3d_backprop_filter",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.4974550201366226
+    },
+    {
+      "operator": "level3/depthwise_conv_2d",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 2.958946499363404
+    },
+    {
+      "operator": "level3/dequant_swiglu_quant",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.3403406100784168
+    },
+    {
+      "operator": "level3/dilation_2d",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 19.591739260873798
+    },
+    {
+      "operator": "level3/engram_gate_fusion",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 29.581761892154294
+    },
+    {
+      "operator": "level3/grouped_matmul",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.007731497739723
+    },
+    {
+      "operator": "level3/mhc_sinkhorn",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 47.72984221784879
+    },
+    {
+      "operator": "level3/moe_finalize_routing",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.3022382053632815
+    },
+    {
+      "operator": "level3/moe_gating_top_k_softmax",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.70197092454021
+    },
+    {
+      "operator": "level3/moe_re_routing",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.9309468553574987
+    },
+    {
+      "operator": "level3/nms",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 7.111466148628637
+    },
+    {
+      "operator": "level3/quant_matmul",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.9431615924823351
+    },
+    {
+      "operator": "level3/roi_align",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 2.5435088333979685
+    },
+    {
+      "operator": "level3/strided_slice",
+      "expected": 20,
+      "measured": 17,
+      "failed": 3,
+      "not_run": 0,
+      "complete": false,
+      "measured_over_published_geomean": 1.1162163457640732
+    },
+    {
+      "operator": "level3/top_k",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 14.866759703356381
+    },
+    {
+      "operator": "level3/transpose",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.9251111775226444
+    },
+    {
+      "operator": "level3/unique",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 2549.7990103680786
+    },
+    {
+      "operator": "level3/weight_quant_batch_matmul",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 0.9038389264651956
+    },
+    {
+      "operator": "level4/gqa",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.7978838544610105
+    },
+    {
+      "operator": "level4/grouped_matmul_swiglu_quant",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 3.8592768467609724
+    },
+    {
+      "operator": "level4/gru",
+      "expected": 20,
+      "measured": 14,
+      "failed": 6,
+      "not_run": 0,
+      "complete": false,
+      "measured_over_published_geomean": 23.067830018722205
+    },
+    {
+      "operator": "level4/lstm",
+      "expected": 20,
+      "measured": 16,
+      "failed": 4,
+      "not_run": 0,
+      "complete": false,
+      "measured_over_published_geomean": 23.194680488841534
+    },
+    {
+      "operator": "level4/mha",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 1.2887893405885023
+    },
+    {
+      "operator": "level4/mla",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 3.414742190968639
+    },
+    {
+      "operator": "level4/mla_prolog",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 4.429170468773335
+    },
+    {
+      "operator": "level4/sparse_flash_attention",
+      "expected": 20,
+      "measured": 20,
+      "failed": 0,
+      "not_run": 0,
+      "complete": true,
+      "measured_over_published_geomean": 24.96492892028616
+    }
+  ]
+}

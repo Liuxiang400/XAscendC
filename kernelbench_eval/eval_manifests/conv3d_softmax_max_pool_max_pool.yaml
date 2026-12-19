@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            2,
+            3,
+            12,
+            16,
+            16
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "weight",
+          "shape": [
+            16,
+            3,
+            3,
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "bias",
+          "shape": [
+            16
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [],
+      "model_args": [
+        {
+          "input": "x"
+        },
+        {
+          "input": "weight"
+        },
+        {
+          "input": "bias"
+        }
+      ],
+      "reference": "F.max_pool3d(F.max_pool3d(F.softmax(F.conv3d(x,weight,bias),dim=1),2,2),2,2)"
+    }
+  ]
+}

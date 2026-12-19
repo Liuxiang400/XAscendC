@@ -1,0 +1,4500 @@
+{
+  "_metadata": {
+    "hardware": "910b2",
+    "repo": "/path/to/cann-bench",
+    "tasks_root": "/path/to/AscendC_Exp/cannbench_state/official-tasks/1.1.2/tasks",
+    "warmup": 5,
+    "repeat": 20,
+    "timeout": 300,
+    "visible_devices": "1",
+    "python": "/path/to/venvs/cannbench-eval/bin/python3",
+    "isolation": "fresh_fork_without_parent_npu_init",
+    "reference_policy": "registered performance ref; separate golden NPU retry on failure",
+    "expected_operators": 53,
+    "expected_cases": 1060,
+    "packages": {
+      "torch": "2.10.0",
+      "torch-npu": "2.10.0"
+    },
+    "cann_version_sha256": "d0565a1ab44befa6602be800da6c7f633ed760bcf4df4f785de223cb03c41355",
+    "progress": {
+      "attempted_all": true,
+      "all_measured": false,
+      "expected": 1060,
+      "measured": 1047,
+      "failed": 13,
+      "not_run": 0
+    },
+    "note": "Mixed evidence versions are explicit. All 60 repaired cases replace old records; failed repairs never retain old invalid timings.",
+    "source_runs": [
+      {
+        "directory": "/path/to/baseline-full-20261020",
+        "manifest_sha256": "072ec60ea69cb90331942b756dbf31059de424793c4aab3bf4404525c76536ac"
+      },
+      {
+        "directory": "/path/to/baseline-gcd-timeout1800-20261020",
+        "manifest_sha256": "46bf64819eea59a8125c11866552526aaeeedf24b06f7691a535ad2c8aead9e0"
+      },
+      {
+        "directory": "/path/to/baseline-reference-repair-20261020/run",
+        "manifest_sha256": "5c25cec8f30510178d812fb25882a8d5199f4cfdea480541659efa04c10d5dd8"
+      }
+    ]
+  },
+  "level1": {
+    "exp": {
+      "1": {
+        "baseline_perf_us": 9.37,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 16.56,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 56.56,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 152.1,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 347.62,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 11.56,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 10.12,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 10.7,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 137.92,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 8.34,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 10.78,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 10.26,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 47.15,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 17.72,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 9.88,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 12.52,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 10.7,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 12.86,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 14.19,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 22.05,
+        "reference_kind": "native"
+      }
+    },
+    "foreach_addcdiv_scalar": {
+      "1": {
+        "baseline_perf_us": 26.46,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 89.52,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 117.86,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 857.93,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 467.67,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 19.99,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 17.69,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 19.92,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 760.25,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 18.63,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 30.43,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 18.38,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 82.47,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 31.74,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 25.73,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 70.39,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 24.28,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 57.16,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 24.92,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 108.47,
+        "reference_kind": "native"
+      }
+    },
+    "foreach_norm": {
+      "1": {
+        "baseline_perf_us": 30.03,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 40.76,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 56.69,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 33.04,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 88.42,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 17.17,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 16.38,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 9.88,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 267.84,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 25.84,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 24.27,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 7.39,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 36.65,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 31.96,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 19.23,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 37.21,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 16.77,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 23.49,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 20.12,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 137.27,
+        "reference_kind": "native"
+      }
+    },
+    "gelu": {
+      "1": {
+        "baseline_perf_us": 6.41,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 15.47,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 62.32,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 232.44,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 352.69,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 6.41,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 6.37,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 5.81,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 177.63,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 6.46,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 5.73,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 6.32,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 45.14,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 13.07,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 5.56,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 10.1,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 10.11,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 8.11,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 10.26,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 39.75,
+        "reference_kind": "native"
+      }
+    },
+    "masked_scale": {
+      "1": {
+        "baseline_perf_us": 13.67,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 34.43,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 99.04,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 787.58,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 1292.51,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 11.88,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 13.29,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 17.18,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 561.93,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 13.35,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 15.56,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 8.27,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 97.55,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 18.57,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 15.78,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 15.02,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 15.93,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 22.13,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 18.18,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 76.36,
+        "reference_kind": "native"
+      }
+    },
+    "mish": {
+      "1": {
+        "baseline_perf_us": 12.7,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 41.98,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 171.06,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 672.02,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 638.7,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 12.8,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 12.57,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 13.91,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 500.19,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 13.43,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 13.19,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 12.62,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 105.85,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 32.3,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 12.5,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 23.01,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 23.2,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 22.02,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 22.81,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 102.52,
+        "reference_kind": "native"
+      }
+    },
+    "sigmoid": {
+      "1": {
+        "baseline_perf_us": 4.63,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 10.58,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 34.97,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 150.27,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 344.5,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 4.82,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 4.47,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 4.97,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 100.77,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 4.57,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 4.59,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 4.59,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 40.96,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 7.94,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 4.57,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 6.62,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 6.33,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 7.39,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 6.47,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 37.36,
+        "reference_kind": "native"
+      }
+    },
+    "swi_glu": {
+      "1": {
+        "baseline_perf_us": 13.68,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 34.33,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 63.06,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 270.03,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 726.31,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 23.12,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 14.54,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 27.3,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 211.66,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 13.85,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 8.64,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 1683.88,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 12.74,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 16.2,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 13.74,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 26.29,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 32.39,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 34.2,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 43.01,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 65.51,
+        "reference_kind": "native"
+      }
+    }
+  },
+  "level2": {
+    "apply_adam_w": {
+      "1": {
+        "baseline_perf_us": 29.5,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 54.25,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 248.45,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 316.85,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 317.65,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 31.57,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 29.31,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 25.48,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 753.94,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 29.44,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 24.76,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 31.4,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 173.82,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 36.54,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 30.13,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 45.61,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 31.45,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 40.49,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 43.83,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 161.7,
+        "reference_kind": "native"
+      }
+    },
+    "apply_rotary_pos_emb": {
+      "1": {
+        "baseline_perf_us": 87.37,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 748.73,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 70.01,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 247.72,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 396.92,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 1469.41,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 66.42,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 68.17,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 277.76,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 342.76,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 1723.16,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 289.34,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 4461.17,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 23.77,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 133.67,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 38.14,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 5756.16,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 38.93,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 82.97,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 185.55,
+        "reference_kind": "native"
+      }
+    },
+    "arg_max": {
+      "1": {
+        "baseline_perf_us": 59.67,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 40.54,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 90.74,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 3094.8,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 12239.12,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 3246.19,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 15.98,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 282.69,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 27.15,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 1376.04,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 24.62,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 13.36,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 18.82,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 124.61,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 80.38,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 1353.6,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 16.24,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 100.08,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 130.39,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 333.71,
+        "reference_kind": "native"
+      }
+    },
+    "cross_entropy_loss": {
+      "1": {
+        "baseline_perf_us": 77.6,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 111.08,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 262.99,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 1654.13,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 593.15,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 75.04,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 76.45,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 59.9,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 1403.78,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 77.65,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 223.69,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 781.37,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 427.7,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 187.71,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 63.35,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 71.02,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 36.52,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 184.88,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 199.01,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 310.03,
+        "reference_kind": "native"
+      }
+    },
+    "cummin": {
+      "1": {
+        "baseline_perf_us": 2622.41,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 3708.91,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 11433.12,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 13769.06,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 55876.24,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 20049.83,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 3128.1,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 2975.71,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 816.05,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 4346.01,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 1046.9,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 6154.87,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 754218.03,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 629.53,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 2246.27,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 3274.48,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 570.17,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 1646.02,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 1604.63,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 6346.57,
+        "reference_kind": "native"
+      }
+    },
+    "dynamic_quant": {
+      "1": {
+        "baseline_perf_us": 16.29,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 27.12,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 58.14,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 153.62,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 165.92,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 362.53,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 18.89,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 13.99,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 17.48,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 749.37,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 19.76,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 11.28,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 27.07,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 769.58,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 11.13,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 28.68,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 11.98,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 16.47,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 35.08,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 22.68,
+        "reference_kind": "native"
+      }
+    },
+    "gather": {
+      "1": {
+        "baseline_perf_us": 58.96,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 224.97,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 228.31,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 1614.88,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 11124.45,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 41665.62,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 341.16,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 90.31,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 153.63,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 960.91,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 116.73,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 5400.08,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 108.04,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 52749.94,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 24252.01,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 80.23,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 284.16,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 103.64,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 289.52,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 664.78,
+        "reference_kind": "native"
+      }
+    },
+    "gcd": {
+      "1": {
+        "baseline_perf_us": 2191.57,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 102502.89,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 703650.24,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 107408.21,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 4054.1,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 21.57,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 124.61,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 22.94,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 9793.31,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 1906.21,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 1667237.22,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 21.59,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 207.01,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 408.81,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 1110670.64,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 7669.54,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 33338.8,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 146809.33,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 23692178.3,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-gcd-timeout1800-20261020",
+        "attempt_timeout_seconds": 1800
+      },
+      "9": {
+        "baseline_perf_us": 23486081.55,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-gcd-timeout1800-20261020",
+        "attempt_timeout_seconds": 1800
+      }
+    },
+    "grid_sampler_3d": {
+      "1": {
+        "baseline_perf_us": 328.89,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 176.13,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 48.26,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 950.06,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 1139.51,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 3424.3,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 433.82,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 51.5,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 286.43,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 4848.62,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 369.12,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 148.83,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 336.65,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 99.88,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 2523.92,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 546.82,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 20460.58,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 35.57,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 534.59,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 9210.52,
+        "reference_kind": "native"
+      }
+    },
+    "group_norm": {
+      "1": {
+        "baseline_perf_us": 17.08,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 21.56,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 68.74,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 36.42,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 58.17,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 12.56,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 34.67,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 39.72,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 10.17,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 12.34,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 21.38,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 12.42,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 45.67,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 31.2,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 209.34,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 9.25,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 37.73,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 36.54,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 101.91,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 85.09,
+        "reference_kind": "native"
+      }
+    },
+    "maximum": {
+      "1": {
+        "baseline_perf_us": 4.06,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 32.92,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 60.08,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 610.01,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 733.69,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 303.67,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 3.77,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 4.76,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 5.23,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 182.77,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 9.31,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 214.1,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 39.41,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 5.71,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 37.29,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 21.51,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 5.7,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 8.84,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 101.98,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 132.65,
+        "reference_kind": "native"
+      }
+    },
+    "resize_bilinear": {
+      "1": {
+        "baseline_perf_us": 72.14,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 170.62,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 3211.92,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 166.89,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 2937.98,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 514.2,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 166.78,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 253.66,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 610.92,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 353.61,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 175.84,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 3281.07,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 248.34,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 248.56,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 1039.78,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 21487.77,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 197.91,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 159.55,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 134.24,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 72.59,
+        "reference_kind": "native"
+      }
+    },
+    "rms_norm": {
+      "1": {
+        "baseline_perf_us": 15.98,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 20.85,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 63.21,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 77.43,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 140.44,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 80.9,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 20.75,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 133.5,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 154.18,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 18.49,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 68.45,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 85.14,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 29.57,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 15.94,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 1113.38,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 9.59,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 10.33,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 28.76,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 23.49,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 62.89,
+        "reference_kind": "native"
+      }
+    },
+    "scatter": {
+      "1": {
+        "baseline_perf_us": 338.71,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 898.2,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 3089.51,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 20481.91,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 48.93,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 414.76,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 387.95,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 188.13,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 586.05,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 9769.89,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 326.57,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 5.71,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 307.33,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 38.48,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 2758.02,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 1017.84,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 187.88,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 934.4,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 12874.71,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 634.36,
+        "reference_kind": "native"
+      }
+    },
+    "softmax": {
+      "1": {
+        "baseline_perf_us": 16.65,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 36.42,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 99.14,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 1281.52,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 425.89,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 796.17,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 18.94,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 57.48,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 437.87,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 15.15,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 1055.41,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 61.36,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 165.85,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 244.47,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 29.51,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 38.99,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 17.71,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 19.3,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 44.8,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 821.42,
+        "reference_kind": "native"
+      }
+    },
+    "unsorted_segment_sum": {
+      "1": {
+        "baseline_perf_us": 23.87,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 51.08,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 72.76,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 668.7,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 145262.2,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 24.42,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 29.79,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 27.91,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 120.89,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 40.98,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 63.55,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 14432.82,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 1111.19,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 132.27,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 47908.26,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 21504.05,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 23.26,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 14.63,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 81.54,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 141.47,
+        "reference_kind": "native"
+      }
+    }
+  },
+  "level3": {
+    "adaptive_avg_pool_3d": {
+      "1": {
+        "baseline_perf_us": 509.14,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 25.04,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 47.05,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 574.88,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 2816.22,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 3273.05,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 936.85,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 177.38,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 186.55,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 1267.34,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 2018.29,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 683.51,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 155.51,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 80.56,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 312.76,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 822.67,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 2943.55,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 49.87,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 13.63,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 5973.81,
+        "reference_kind": "native"
+      }
+    },
+    "add_rms_norm_dynamic_quant": {
+      "1": {
+        "baseline_perf_us": 572.93,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 696.9,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 573.11,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 755.05,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 620.22,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 3530.72,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 159.62,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 149.92,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 179.23,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 320.29,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 231.95,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 172.51,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 107.53,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 180.35,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 12.93,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 26.11,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 9.74,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 11.82,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 14.85,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 84.54,
+        "reference_kind": "native"
+      }
+    },
+    "conv_2d": {
+      "1": {
+        "baseline_perf_us": 25.93,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 81.71,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 434.86,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 297.83,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 1082.07,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 91.78,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 27.14,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 59.89,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 27.81,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 47.78,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 27.87,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 10.71,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 26.62,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 23.06,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 29.61,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 25.39,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 71.26,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 279.64,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 27.15,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 137.5,
+        "reference_kind": "native"
+      }
+    },
+    "conv_3d_backprop_filter": {
+      "1": {
+        "baseline_perf_us": 72.76,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 99.13,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 795.44,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 90.15,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 75.76,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 44.75,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 101.35,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 174.33,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 45.85,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 451.1,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 111.34,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 43.41,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 84.88,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 37.4,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 131.91,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 58.52,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 71.65,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 2765.74,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 1347.63,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 968.83,
+        "reference_kind": "native"
+      }
+    },
+    "depthwise_conv_2d": {
+      "1": {
+        "baseline_perf_us": 43.22,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 91.38,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 205.55,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 164.46,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 195.28,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 115.44,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 50.08,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 78.32,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 50.33,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 68.61,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 50.33,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 28.04,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 47.58,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 37.14,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 52.26,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 44.84,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 100.54,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 137.36,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 41.45,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 130.14,
+        "reference_kind": "native"
+      }
+    },
+    "dequant_swiglu_quant": {
+      "1": {
+        "baseline_perf_us": 12.59,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 24.27,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 72.68,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 70.73,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 9.03,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 57.71,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 26.41,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 17.58,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 25.34,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 42.29,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 100.2,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 133.78,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 15.78,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 169.67,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 49.35,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 30.69,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 138.46,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 523.32,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 105.33,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 284.35,
+        "reference_kind": "native"
+      }
+    },
+    "dilation_2d": {
+      "1": {
+        "baseline_perf_us": 318.38,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 3945.8,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 2101.71,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 5847.64,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 2017.01,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 9820.78,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 429.4,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 326.46,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 88.27,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 827.09,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 333.76,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 342.34,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 331.23,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 119.32,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 479.19,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 225.9,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 645.36,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 642.79,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 294.77,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 704.11,
+        "reference_kind": "golden"
+      }
+    },
+    "engram_gate_fusion": {
+      "1": {
+        "baseline_perf_us": 458.72,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 315.54,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 488.99,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 583.42,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 712.01,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 1115.57,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 1162.81,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 1146.72,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 574.99,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 422.82,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 431.99,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 566.42,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 688.77,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 295.98,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 759.71,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 480.2,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 666.71,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 578.08,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 518.62,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 517.23,
+        "reference_kind": "golden"
+      }
+    },
+    "grouped_matmul": {
+      "1": {
+        "baseline_perf_us": 7.51,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 14.14,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 45.71,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 19.39,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 19.06,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 19.89,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 9.66,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 11.14,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 30.82,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 130.61,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 22.25,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 7.11,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 81.92,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 12.52,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 23.49,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 8.1,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 9.2,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 7.51,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 7.87,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 34.09,
+        "reference_kind": "native"
+      }
+    },
+    "mhc_sinkhorn": {
+      "1": {
+        "baseline_perf_us": 173.15,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 609.03,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 784.24,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 828.84,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 1348.7,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 2051.96,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 846.03,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 889.77,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 1138.39,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 1141.95,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 1795.94,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 1305.33,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 71.83,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 242.43,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 1579.81,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 840.81,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 814.54,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 166.5,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 815.71,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 839.32,
+        "reference_kind": "golden"
+      }
+    },
+    "moe_finalize_routing": {
+      "1": {
+        "baseline_perf_us": 37.26,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 183.85,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 91.1,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 39.74,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 38.4,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 15.17,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 25.89,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 114.83,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 582.52,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 8.38,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 10.32,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 49.13,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 18.31,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 8.39,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 916.81,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 46.46,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 20.21,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 66.69,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 14.57,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 10.8,
+        "reference_kind": "native"
+      }
+    },
+    "moe_gating_top_k_softmax": {
+      "1": {
+        "baseline_perf_us": 10.74,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 28.27,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 218.94,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 46.23,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 99.77,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 13.68,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 17.83,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 132.43,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 102.38,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 108.29,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 9.73,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 67.65,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 73.82,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 7.32,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 13.03,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 10.4,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 27.98,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 52.07,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 10.7,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 11.02,
+        "reference_kind": "native"
+      }
+    },
+    "moe_re_routing": {
+      "1": {
+        "baseline_perf_us": 5.65,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 52.53,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 777.61,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 9.22,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 27.69,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 3.62,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 17.12,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 15.11,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 4.22,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 44.79,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 51.74,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 7.27,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 17.34,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 5.14,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 15.98,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 4.56,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 7.94,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 356.37,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 367.76,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 2.91,
+        "reference_kind": "native"
+      }
+    },
+    "nms": {
+      "1": {
+        "baseline_perf_us": 208.04,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 1458.6,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 1485.72,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 1460.86,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 1500.27,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 1476.27,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 219.55,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 213.75,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 299.05,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 671.63,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 404.82,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 1405.36,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 681.22,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 1485.5,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 1455.99,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 174.68,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 408.54,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 1455.02,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 1467.13,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 1474.86,
+        "reference_kind": "golden"
+      }
+    },
+    "quant_matmul": {
+      "1": {
+        "baseline_perf_us": 61.37,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "2": {
+        "baseline_perf_us": 76.36,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "3": {
+        "baseline_perf_us": 85.68,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "4": {
+        "baseline_perf_us": 274.28,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "5": {
+        "baseline_perf_us": 249.39,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "6": {
+        "baseline_perf_us": 338.91,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "7": {
+        "baseline_perf_us": 77.86,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "8": {
+        "baseline_perf_us": 333.91,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "9": {
+        "baseline_perf_us": 104.41,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "10": {
+        "baseline_perf_us": 27.6,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "11": {
+        "baseline_perf_us": 33.91,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "12": {
+        "baseline_perf_us": 85.18,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "13": {
+        "baseline_perf_us": 70.41,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "14": {
+        "baseline_perf_us": 25.43,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "15": {
+        "baseline_perf_us": 78.05,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "16": {
+        "baseline_perf_us": 15.76,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "17": {
+        "baseline_perf_us": 81.32,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "18": {
+        "baseline_perf_us": 5.36,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "19": {
+        "baseline_perf_us": 298.08,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "20": {
+        "baseline_perf_us": 303.16,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      }
+    },
+    "roi_align": {
+      "1": {
+        "baseline_perf_us": 213.33,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 950.14,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 53.93,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 62.93,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 38.74,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 18665.88,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 219.46,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 191.79,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 41.58,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 653.46,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 210.92,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 1398.19,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 199.87,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 121.39,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 226.84,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 101.43,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 914.52,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 198.75,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 55.38,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 1089.67,
+        "reference_kind": "native"
+      }
+    },
+    "strided_slice": {
+      "1": {
+        "baseline_perf_us": 277.29,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 20.38,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 19.82,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 1227.59,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 1185.07,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 673.71,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 8.44,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 20.63,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 12.71,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 23.45,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 3.53,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 63.95,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 2.53,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 6.66,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 4.6,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 5.6,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 1388.83,
+        "reference_kind": "native"
+      }
+    },
+    "top_k": {
+      "1": {
+        "baseline_perf_us": 46.86,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 13860.36,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 582.25,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 171162.85,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 153249.19,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 3238.86,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 44.14,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 113.59,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 61.44,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 121949.31,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 58.55,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 50.94,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 662.35,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 48.87,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 2858.7,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 1550.65,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 51.79,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 163.1,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 31728.42,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 154.96,
+        "reference_kind": "native"
+      }
+    },
+    "transpose": {
+      "1": {
+        "baseline_perf_us": 964.39,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 37.41,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 75.02,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 540.86,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 778.65,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 13.99,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 27.49,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 27.04,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 25.05,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 630.58,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 23.18,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 24.49,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 15.94,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 76.96,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 111.93,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 98.47,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 23.85,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 29.83,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 238.74,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 40.97,
+        "reference_kind": "native"
+      }
+    },
+    "unique": {
+      "1": {
+        "baseline_perf_us": 44114.44,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 9950938.36,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 818119.72,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 2625195.92,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 1041108.5,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 5306340.13,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 46643.18,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 2266495.78,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 50923.17,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 1116369.43,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 37759.74,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 1884531.83,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 41444.63,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 455675.07,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 622557.07,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 34311.25,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 2749713.52,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 104355.9,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 72635.21,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 47981.37,
+        "reference_kind": "native"
+      }
+    },
+    "weight_quant_batch_matmul": {
+      "1": {
+        "baseline_perf_us": 17.35,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 19.36,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 22.27,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 17.22,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 28.29,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 29.42,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 37.85,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 28.99,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 52.2,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 34.51,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 28.5,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 61.59,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 88.19,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 111.29,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 137.04,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 78.28,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 131.7,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 65.48,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 85.65,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 268.22,
+        "reference_kind": "native"
+      }
+    }
+  },
+  "level4": {
+    "gqa": {
+      "1": {
+        "baseline_perf_us": 53.79,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 53.52,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 88.31,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 157.14,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 56.62,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 265.28,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 58.2,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 506.04,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 352.73,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 648.09,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 156.51,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 162.44,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 491.64,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 308.04,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 352.55,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 1806.93,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 3984.51,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 50.44,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 53.8,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 52.05,
+        "reference_kind": "native"
+      }
+    },
+    "grouped_matmul_swiglu_quant": {
+      "1": {
+        "baseline_perf_us": 1060.04,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 1140.25,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 1829.97,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 3018.23,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 4232.41,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 1617.15,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 1065.86,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 2198.04,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 1918.92,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 903.1,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 331.86,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 91.84,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 718.32,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 2480.51,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 323.47,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 329.46,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 319.64,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 296.32,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 324.72,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 1295.68,
+        "reference_kind": "golden"
+      }
+    },
+    "gru": {
+      "2": {
+        "baseline_perf_us": 141.31,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "5": {
+        "baseline_perf_us": 339.94,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "6": {
+        "baseline_perf_us": 176.05,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "7": {
+        "baseline_perf_us": 653.49,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "8": {
+        "baseline_perf_us": 536.34,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "10": {
+        "baseline_perf_us": 103.59,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "11": {
+        "baseline_perf_us": 262.73,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "12": {
+        "baseline_perf_us": 77.66,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "14": {
+        "baseline_perf_us": 513.24,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "15": {
+        "baseline_perf_us": 1756.15,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "16": {
+        "baseline_perf_us": 139.92,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "18": {
+        "baseline_perf_us": 77.02,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "19": {
+        "baseline_perf_us": 633.44,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "20": {
+        "baseline_perf_us": 62.65,
+        "reference_kind": "native",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      }
+    },
+    "lstm": {
+      "1": {
+        "baseline_perf_us": 105.79,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "2": {
+        "baseline_perf_us": 201.41,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "3": {
+        "baseline_perf_us": 543.84,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "4": {
+        "baseline_perf_us": 290.57,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "5": {
+        "baseline_perf_us": 483.1,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "6": {
+        "baseline_perf_us": 217.6,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "7": {
+        "baseline_perf_us": 1018.71,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "9": {
+        "baseline_perf_us": 755.18,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "10": {
+        "baseline_perf_us": 107.14,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "11": {
+        "baseline_perf_us": 90.81,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "12": {
+        "baseline_perf_us": 394.05,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "14": {
+        "baseline_perf_us": 2255.2,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "15": {
+        "baseline_perf_us": 91.19,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "16": {
+        "baseline_perf_us": 83.22,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "17": {
+        "baseline_perf_us": 170.79,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      },
+      "18": {
+        "baseline_perf_us": 165.18,
+        "reference_kind": "golden",
+        "measurement_run": "/path/to/baseline-reference-repair-20261020/run",
+        "reference_check_passed": true,
+        "attempt_timeout_seconds": 300
+      }
+    },
+    "mha": {
+      "1": {
+        "baseline_perf_us": 36.07,
+        "reference_kind": "native"
+      },
+      "2": {
+        "baseline_perf_us": 76.15,
+        "reference_kind": "native"
+      },
+      "3": {
+        "baseline_perf_us": 128.65,
+        "reference_kind": "native"
+      },
+      "4": {
+        "baseline_perf_us": 49.85,
+        "reference_kind": "native"
+      },
+      "5": {
+        "baseline_perf_us": 43.63,
+        "reference_kind": "native"
+      },
+      "6": {
+        "baseline_perf_us": 63.71,
+        "reference_kind": "native"
+      },
+      "7": {
+        "baseline_perf_us": 499.37,
+        "reference_kind": "native"
+      },
+      "8": {
+        "baseline_perf_us": 515.36,
+        "reference_kind": "native"
+      },
+      "9": {
+        "baseline_perf_us": 428.8,
+        "reference_kind": "native"
+      },
+      "10": {
+        "baseline_perf_us": 36.23,
+        "reference_kind": "native"
+      },
+      "11": {
+        "baseline_perf_us": 206.43,
+        "reference_kind": "native"
+      },
+      "12": {
+        "baseline_perf_us": 300.31,
+        "reference_kind": "native"
+      },
+      "13": {
+        "baseline_perf_us": 365.39,
+        "reference_kind": "native"
+      },
+      "14": {
+        "baseline_perf_us": 208.63,
+        "reference_kind": "native"
+      },
+      "15": {
+        "baseline_perf_us": 344.06,
+        "reference_kind": "native"
+      },
+      "16": {
+        "baseline_perf_us": 785.44,
+        "reference_kind": "native"
+      },
+      "17": {
+        "baseline_perf_us": 672.76,
+        "reference_kind": "native"
+      },
+      "18": {
+        "baseline_perf_us": 436.06,
+        "reference_kind": "native"
+      },
+      "19": {
+        "baseline_perf_us": 51.2,
+        "reference_kind": "native"
+      },
+      "20": {
+        "baseline_perf_us": 52.95,
+        "reference_kind": "native"
+      }
+    },
+    "mla": {
+      "1": {
+        "baseline_perf_us": 402.01,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 2293.79,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 340.73,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 504.3,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 757.72,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 657.45,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 112.51,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 283.17,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 579.18,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 1101.91,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 1247.67,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 975.16,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 409.53,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 442.68,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 3872.57,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 1102.09,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 523.22,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 3550.43,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 452.32,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 398.05,
+        "reference_kind": "golden"
+      }
+    },
+    "mla_prolog": {
+      "1": {
+        "baseline_perf_us": 633.33,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 725.49,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 814.42,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 891.24,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 995.64,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 726.73,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 791.07,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 779.05,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 877.84,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 824.34,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 604.56,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 803.0,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 933.2,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 744.28,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 857.29,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 965.18,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 2080.97,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 1049.36,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 634.87,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 636.73,
+        "reference_kind": "golden"
+      }
+    },
+    "sparse_flash_attention": {
+      "1": {
+        "baseline_perf_us": 29615.06,
+        "reference_kind": "golden"
+      },
+      "2": {
+        "baseline_perf_us": 32986.93,
+        "reference_kind": "golden"
+      },
+      "3": {
+        "baseline_perf_us": 244980.59,
+        "reference_kind": "golden"
+      },
+      "4": {
+        "baseline_perf_us": 59679.31,
+        "reference_kind": "golden"
+      },
+      "5": {
+        "baseline_perf_us": 15809.03,
+        "reference_kind": "golden"
+      },
+      "6": {
+        "baseline_perf_us": 3430.08,
+        "reference_kind": "golden"
+      },
+      "7": {
+        "baseline_perf_us": 5423.3,
+        "reference_kind": "golden"
+      },
+      "8": {
+        "baseline_perf_us": 2554.67,
+        "reference_kind": "golden"
+      },
+      "9": {
+        "baseline_perf_us": 2034.61,
+        "reference_kind": "golden"
+      },
+      "10": {
+        "baseline_perf_us": 2089.22,
+        "reference_kind": "golden"
+      },
+      "11": {
+        "baseline_perf_us": 9944.83,
+        "reference_kind": "golden"
+      },
+      "12": {
+        "baseline_perf_us": 2930.52,
+        "reference_kind": "golden"
+      },
+      "13": {
+        "baseline_perf_us": 2051.7,
+        "reference_kind": "golden"
+      },
+      "14": {
+        "baseline_perf_us": 984.74,
+        "reference_kind": "golden"
+      },
+      "15": {
+        "baseline_perf_us": 2086.95,
+        "reference_kind": "golden"
+      },
+      "16": {
+        "baseline_perf_us": 1025.73,
+        "reference_kind": "golden"
+      },
+      "17": {
+        "baseline_perf_us": 2162.99,
+        "reference_kind": "golden"
+      },
+      "18": {
+        "baseline_perf_us": 1020.74,
+        "reference_kind": "golden"
+      },
+      "19": {
+        "baseline_perf_us": 1557.11,
+        "reference_kind": "golden"
+      },
+      "20": {
+        "baseline_perf_us": 29791.29,
+        "reference_kind": "golden"
+      }
+    }
+  }
+}

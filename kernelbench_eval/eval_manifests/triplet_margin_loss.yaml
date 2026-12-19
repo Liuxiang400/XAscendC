@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "anchor",
+          "shape": [
+            32,
+            128
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "positive",
+          "shape": [
+            32,
+            128
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "negative",
+          "shape": [
+            32,
+            128
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "margin",
+          "shape": [],
+          "dtype": "float32",
+          "distribution": "constant",
+          "value": 1.0
+        }
+      ],
+      "attrs": {},
+      "model_init": [],
+      "model_args": [
+        {
+          "input": "anchor"
+        },
+        {
+          "input": "positive"
+        },
+        {
+          "input": "negative"
+        },
+        {
+          "input": "margin"
+        }
+      ],
+      "reference": "F.triplet_margin_loss(anchor, positive, negative, margin=1.0)"
+    }
+  ]
+}

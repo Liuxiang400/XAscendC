@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascendc-exp"
+version = "0.3.0"
+description = "AscendC Agent Experiment and Evaluation Framework"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [
+    { name = "AscendC Exp Team" }
+]
+dependencies = [
+    "PyYAML>=6.0",
+    "openai>=1.0.0",
+    "pydantic>=2.0.0",
+    "rank-bm25>=0.2.2",
+]
+
+[project.urls]
+Repository = "https://github.com/Liuxiang400/XAscendC"
+Issues = "https://github.com/Liuxiang400/XAscendC/issues"
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.15.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cannbench_adapter*", "control_plane*", "kernelbench_eval*", "substrate*", "tool_services*", "scripts*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["F401", "F811", "F821", "F841", "B006", "B017", "B018", "B023", "S101", "S110", "S112", "S202", "E711", "E712"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]

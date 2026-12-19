@@ -1,0 +1,10 @@
+# Versions validated by this experiment on ascend-910b2-host.
+PyYAML==6.0.3
+numpy
+pybind11==2.13.6
+torch==2.1.0
+torch_npu==2.1.0.post12
+
+# External prerequisites, intentionally not installed here:
+# CANN Toolkit 8.3.RC2, msopgen, cmake, g++, and an Ascend NPU.
+# CANN-provided wheels such as te/op_gen/op_compile_tool come from the Toolkit.

@@ -1,0 +1,14 @@
+[
+  {
+    "directory": "/path/to/baseline-full-20261020",
+    "manifest_sha256": "072ec60ea69cb90331942b756dbf31059de424793c4aab3bf4404525c76536ac"
+  },
+  {
+    "directory": "/path/to/baseline-gcd-timeout1800-20261020",
+    "manifest_sha256": "46bf64819eea59a8125c11866552526aaeeedf24b06f7691a535ad2c8aead9e0"
+  },
+  {
+    "directory": "/path/to/baseline-reference-repair-20261020/run",
+    "manifest_sha256": "5c25cec8f30510178d812fb25882a8d5199f4cfdea480541659efa04c10d5dd8"
+  }
+]

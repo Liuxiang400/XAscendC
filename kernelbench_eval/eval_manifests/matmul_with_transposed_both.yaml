@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "A",
+          "shape": [
+            64,
+            32
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        },
+        {
+          "name": "B",
+          "shape": [
+            48,
+            64
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [],
+      "model_args": [
+        {
+          "input": "A"
+        },
+        {
+          "input": "B"
+        }
+      ],
+      "reference": "torch.matmul(A.T, B.T)"
+    }
+  ]
+}

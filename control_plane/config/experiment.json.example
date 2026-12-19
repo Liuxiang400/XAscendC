@@ -1,0 +1,193 @@
+{
+  "schema_version": 2,
+  "run_budget_seconds": 21600,
+  "agent": {
+    "backend": "codex",
+    "python": null,
+    "claude_binary": null,
+    "codex_binary": null,
+    "codex_home": null,
+    "codex_version": null,
+    "enforce_codex_version": false,
+    "codex_sandbox": "workspace-write",
+    "codex_approve_for_me": true,
+    "codex_dangerously_bypass": false,
+    "claude_version": "2.1.207",
+    "enforce_claude_version": false,
+    "model": "qwen3.8-flash",
+    "subagent_model": "qwen3.8-flash",
+    "effort": "high",
+    "disable_thinking": false,
+    "allow_subagents": true,
+    "permission_mode": "dontAsk",
+    "workspace_guard": true,
+    "session_persistence": true,
+    "codex_session_persistence": true,
+    "codex_mcp_preflight": true,
+    "codex_require_mcp_calls": true,
+    "session_timeout_seconds": 2400,
+    "soft_wrapup_enabled": true,
+    "session_soft_wrapup_ratio": 0.80,
+    "session_urgent_wrapup_seconds": 240
+  },
+  "roles": {
+    "programmer": {
+      "backend": "main"
+    },
+    "planner": {
+      "backend": "planner"
+    }
+  },
+  "backends": {
+    "main": {
+      "kind": "codex_cli",
+      "effort": "high",
+      "session_timeout_seconds": 2400
+    },
+    "planner": {
+      "kind": "codex_cli",
+      "effort": "medium",
+      "session_timeout_seconds": 1200
+    }
+  },
+  "conditions": {
+    "baseline": {
+      "memory": false,
+      "interactive_evaluator": false,
+      "auto_profile": false,
+      "codebank": false
+    },
+    "full": {
+      "memory": true,
+      "interactive_evaluator": true,
+      "auto_profile": true,
+      "track_performance": true,
+      "codebank": true
+    }
+  },
+  "performance_optimization": {
+    "min_correct_candidates": 10,
+    "plateau_window": 8,
+    "min_improvement_percent": 0.1,
+    "variants_per_bottleneck": 3,
+    "repairs_per_variant": 2,
+    "optimization_target_score": 75,
+    "optimization_target_speedup": 1.0
+  },
+  "infrastructure_failure_policy": {
+    "terminal_reasons": [
+      "api_error"
+    ],
+    "http_statuses": [
+      400,
+      401,
+      403,
+      408,
+      409,
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "batch_action": "stop_immediately"
+  },
+  "memory": {
+    "backend": "skillbook",
+    "top_k": 5,
+    "max_item_chars": 1500,
+    "injection_max_chars": 6000,
+    "writes_per_run": 1,
+    "commit_gate": "final_compile_success",
+    "initial_state": "empty",
+    "skillbook": {
+      "memory_root": "/absolute/path/to/shared-skillbook",
+      "curation_mode": "curated",
+      "max_source_calls": 4
+    }
+  },
+  "codebank": {
+    "root": "solution_data",
+    "workspace_mount": "successful_ops",
+    "commit_gate": "final_eval_passed",
+    "include_current_operator": true,
+    "overwrite_on_success": true
+  },
+  "batch": {
+    "max_attempts": 30,
+    "retry_initial_seconds": 60,
+    "retry_max_seconds": 600,
+    "build_jobs_per_worker": 4,
+    "prune_workspace_after_session": true,
+    "sweep_orphan_evaluations": true
+  },
+  "cannbench": {
+    "suite": "cannbench",
+    "benchmark": {
+      "slug": "official-tasks",
+      "version": "1.1.2",
+      "expected_operators": 53,
+      "expected_cases": 1060,
+      "release_api": "https://cannbench.com/api/benchmarks",
+      "reference_url": "https://cannbench.com/api/benchmarks/official-tasks/reference"
+    },
+    "hardware": "910b2",
+    "repository": "../cann_bench",
+    "state_root": "cannbench_state",
+    "scaffold": "examples/direct_launch_example",
+    "api_reference_manifest": null,
+    "scaffold_revision": "ec136594138ec6a433556781feae35601e75d6aa",
+    "packaging": {
+      "max_zip_bytes": 52428800
+    },
+    "runtime": {
+      "backend": "host_staged_eval",
+      "profiler_backend": "host_staged_eval",
+      "profiler_transport": "host",
+      "docker_image": "registry.example.com:5000/users/<user>/cann-bench-eval:1.1.0-ascend910b-opsnone-rw",
+      "profiler_image": "cann-bench-profiler:1.1.0-ascend910b-opsnone",
+      "evaluation_timeout_seconds": 1800,
+      "correctness_process_timeout_seconds": 300,
+      "performance_process_timeout_seconds": 300,
+      "termination_reserve_seconds": 15,
+      "performance_gate_enabled": false,
+      "performance_gate_threshold_us": 1000000,
+      "performance_gate_timeout_seconds": 120,
+      "performance_gate_warmup": 1,
+      "performance_gate_repeat": 1
+    }
+  },
+  "deployment": {
+    "experiment": {
+      "physical_devices": [
+        0
+      ]
+    }
+  },
+  "mcts": {
+    "min_family_candidates": 3,
+    "planner_max_families": 3,
+    "candidates_per_iteration": 1,
+    "max_children_per_node": 6,
+    "max_depth": 4,
+    "max_profile_collections_per_planning": 1,
+    "max_measurement_retries": 2,
+    "max_infra_failures": 5,
+    "max_agent_session_timeouts": 6,
+    "max_timeouts_per_parent": 2,
+    "memory_free_root_branches": 0,
+    "memory_free_branch_scope": "root_only",
+    "c_pw_partial": 3.0,
+    "reward_partial_margin": 0.05,
+    "probe_enabled": true,
+    "probe_timeout_seconds": 300,
+    "max_probes_per_session": 6
+  },
+  "experiment": {
+    "isolation_launcher": "scripts/isolated_agent.py",
+    "evaluation_runtime_root": null,
+    "evaluation_harness_root": null,
+    "runtime_read_roots": [],
+    "memory_ids": []
+  }
+}

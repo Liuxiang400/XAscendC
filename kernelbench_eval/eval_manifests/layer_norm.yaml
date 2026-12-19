@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "model_class": "ModelNew",
+  "cases": [
+    {
+      "name": "default",
+      "seed": 42,
+      "inputs": [
+        {
+          "name": "x",
+          "shape": [
+            4,
+            8,
+            16,
+            16
+          ],
+          "dtype": "float32",
+          "distribution": "normal"
+        }
+      ],
+      "attrs": {},
+      "model_init": [
+        [
+          8,
+          16,
+          16
+        ]
+      ],
+      "model_args": [
+        {
+          "input": "x"
+        }
+      ],
+      "reference": "F.layer_norm(x, (8,16,16))"
+    }
+  ]
+}

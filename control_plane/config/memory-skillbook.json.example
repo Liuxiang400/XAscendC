@@ -1,0 +1,48 @@
+{
+  "controller": {
+    "kind": "mcts"
+  },
+  "memory": {
+    "backend": "skillbook",
+    "skillbook": {
+      "memory_root": "/absolute/path/to/shared-skillbook",
+      "timeout_seconds": 20,
+      "recall_max_chars": 32000,
+      "recall_top_k": 5,
+      "curated_max_chars": 8000,
+      "curated_top_k": 4,
+      "max_recall_calls": 4,
+      "max_source_calls": 4,
+      "curation_mode": "curated",
+      "reflector_model": "<reflector-model>",
+      "curator_model": "<curation-model>",
+      "openai_base_url": "https://api.example.com/v1",
+      "reflector_reasoning_effort": "low",
+      "curator_reasoning_effort": "low",
+      "reflector_temperature": null,
+      "curator_max_requests": 8,
+      "embedding_enabled": false,
+      "embedding_model": "text-embedding-3-small",
+      "source_run_dirs": [],
+      "attribution_mode": "post_eval_causal",
+      "ranking_mode": "bounded_bayesian",
+      "bayesian_prior_alpha": 2.0,
+      "bayesian_prior_beta": 2.0,
+      "bayesian_utility_weight": 0.5,
+      "lifecycle_enabled": true,
+      "semantic_skeleton_enabled": true,
+      "inline_manifest_enabled": true,
+      "hw_rule_mode": "schema_anchored",
+      "phase_aware_quotas": true,
+      "explore_curated_top_k": 2,
+      "explore_curated_max_chars": 4000,
+      "explore_recall_top_k": 6,
+      "debug_curated_top_k": 4,
+      "debug_curated_max_chars": 10000,
+      "debug_recall_top_k": 4,
+      "decoupled_source_quotas": true,
+      "tier1_max_source_calls": 1,
+      "tier2_max_source_calls": 4
+    }
+  }
+}

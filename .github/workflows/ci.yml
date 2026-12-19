@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, main, "feat/**"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: python3 -m pip install --disable-pip-version-check -e ".[dev]"
+
+      - name: Unit tests (device-free)
+        run: python3 -m unittest discover -s tests -t . -p 'test_*.py' -q
+
+      - name: Import smoke
+        run: python3 scripts/import_smoke.py
+
+      - name: Lint
+        run: ruff check cannbench_adapter control_plane kernelbench_eval scripts substrate tests tool_services
+
+      - name: Code hygiene
+        run: python3 scripts/verify_code_hygiene.py
+
+      - name: Refactor symbol guard
+        run: python3 scripts/check_undefined_names.py

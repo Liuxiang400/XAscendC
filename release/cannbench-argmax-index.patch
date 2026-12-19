@@ -1,0 +1,158 @@
+diff --git a/src/kernel_eval/eval/index_check.py b/src/kernel_eval/eval/index_check.py
+index 4c895e8..52e34b2 100644
+--- a/src/kernel_eval/eval/index_check.py
++++ b/src/kernel_eval/eval/index_check.py
+@@ -193,18 +193,48 @@ def validate_index_gather_outputs(
+             return fail(i, f"index_gather[{out.name}]: 缺少索引输出 #{i}")
+         idx = ai[i]
+ 
+-        if val_name is None or val_name not in name_to_idx:
+-            return fail(i, f"index_gather[{out.name}]: value_output {val_name!r} 未在输出中声明")
+-        vi = name_to_idx[val_name]
+-        if vi >= len(ai) or not isinstance(ai[vi], torch.Tensor):
+-            return fail(i, f"index_gather[{out.name}]: 缺少配对值输出 {val_name!r} (#{vi})")
+-        vals = ai[vi]
+-
+         # dim 是索引校验的必要信息：缺失不静默兜底为 -1（会在错误维度上 gather、
+         # 给出错误的通过/失败），直接判失败暴露配置问题。
+         if not isinstance(case_attrs, dict) or dim_attr not in case_attrs:
+             return fail(i, f"index_gather[{out.name}]: 缺少维度属性 {dim_attr!r}（index_gather 声明的 dim_attr 未在 case attrs 中找到）")
+-        dim = case_attrs[dim_attr]
++        dim = int(case_attrs[dim_attr])
++        if "value_reduce" in spec:
++            if spec["value_reduce"] != "amax" or val_name is not None:
++                return fail(i, f"index_gather[{out.name}]: value_reduce 仅支持独立的 amax 校验")
++            if idx.dtype != torch.int64:
++                return fail(i, f"index_gather[{out.name}]: ArgMax 索引 dtype 必须为 int64")
++            rank = max(x.dim(), 1)
++            if not -rank <= dim < rank:
++                return fail(i, f"index_gather[{out.name}]: dim={dim} 越界")
++            dim %= rank
++            keepdim = case_attrs.get(spec.get("keepdim_attr", "keepdim"), False)
++            expected_shape = list(x.shape)
++            if x.dim():
++                if keepdim:
++                    expected_shape[dim] = 1
++                else:
++                    del expected_shape[dim]
++            if tuple(idx.shape) != tuple(expected_shape):
++                return fail(i, f"index_gather[{out.name}]: 索引形状 {tuple(idx.shape)}，期望 {tuple(expected_shape)}")
++            # Compute the declared reduction on the original dtype, including int64.
++            # Scalar inputs use a length-one gather axis, while their output stays scalar.
++            scalar = x.dim() == 0
++            x = x.detach().cpu()
++            if scalar:
++                x = x.reshape(1)
++                idx = idx.reshape(1)
++            elif not keepdim:
++                idx = idx.unsqueeze(dim)
++            if x.size(dim) == 0:
++                return fail(i, f"index_gather[{out.name}]: 不能在空维度上计算 amax")
++            vals = torch.amax(x, dim=dim, keepdim=True)
++        else:
++            if val_name is None or val_name not in name_to_idx:
++                return fail(i, f"index_gather[{out.name}]: value_output {val_name!r} 未在输出中声明")
++            vi = name_to_idx[val_name]
++            if vi >= len(ai) or not isinstance(ai[vi], torch.Tensor):
++                return fail(i, f"index_gather[{out.name}]: 缺少配对值输出 {val_name!r} (#{vi})")
++            vals = ai[vi]
+         ok, msg, checks = validate_index_output(
+             x, int(dim), idx, vals, cumulative=cumulative,
+             reference_indices=golden[i] if i < len(golden) else None,
+@@ -228,7 +258,14 @@ def apply_index_checks(accuracy_result, op_info, params, case_attrs, ai_outputs,
+                                           "passed" if output.passed else "failed"})
+         for name in ("structure", "range", "gather") + (("prefix", "reference") if cumulative else ()):
+             checks[name] = {"status": "not-run"}
+-    if not accuracy_result.passed:
++    specs = getattr(op_info, "outputs", None) or []
++    results = accuracy_result.output_results
++    all_skipped_indices = (
++        bool(results) and not accuracy_result.error_msg and len(results) == len(specs)
++        and all(output.passed is None and getattr(spec, "index_gather", None)
++                for spec, output in zip(specs, results))
++    )
++    if not accuracy_result.passed and not all_skipped_indices:
+         return accuracy_result
+     ok, message, recorded = validate_index_gather_outputs(
+         op_info, params, case_attrs, ai_outputs, golden_outputs,
+@@ -246,4 +283,8 @@ def apply_index_checks(accuracy_result, op_info, params, case_attrs, ai_outputs,
+     if not ok:
+         accuracy_result.passed = False
+         accuracy_result.error_msg = message
++    elif all_skipped_indices:
++        accuracy_result.passed = all(output.passed is True for output in results)
++        if accuracy_result.passed:
++            accuracy_result.metadata.pop("failure_type", None)
+     return accuracy_result
+diff --git a/tests/ut/test_index_check.py b/tests/ut/test_index_check.py
+index f8b7cdd..e9ae612 100644
+--- a/tests/ut/test_index_check.py
++++ b/tests/ut/test_index_check.py
+@@ -252,3 +252,67 @@ def test_fresh_input_retry_rejects_wrong_indices_even_when_values_pass():
+     result = evaluator._retry_with_fresh_inputs(case, golden_func, wrong_indices, "float32", {}, [1], first, 0)
+     assert not result.passed
+     assert result.output_results[1].to_dict()["checks"]["reference"]["status"] == "failed"
++
++
++def _argmax_spec():
++    return _Op([_Out("indices", {"input": "input", "dim_attr": "dim",
++                                "keepdim_attr": "keepdim", "value_reduce": "amax"})])
++
++
++@pytest.mark.parametrize("dim,keepdim", [(0, False), (-1, False), (1, True)])
++@pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16, torch.float32, torch.int32, torch.int64])
++def test_argmax_only_output_gets_executed_checks(dim, keepdim, dtype):
++    x = torch.tensor([[2, 4, 4], [3, 0, 5]], dtype=dtype)
++    if dtype == torch.int64:
++        x += 2 ** 54  # A float conversion would erase the ordering.
++    if x.is_floating_point():
++        x[0, 0] = float("nan")
++    indices = torch.argmax(x, dim=dim, keepdim=keepdim)
++    checker = RelativeErrorChecker()
++    result = checker.check(indices, indices, dtype="int64", threshold=0, ignore_indices=[0])
++    assert not result.passed and result.output_results[0].passed is None
++    result = apply_index_checks(result, _argmax_spec(), {"input": x},
++                                {"dim": dim, "keepdim": keepdim}, indices, indices)
++    assert result.passed
++    assert "failure_type" not in result.metadata
++    checks = result.output_results[0].to_dict()["checks"]
++    assert checks["elementwise"]["status"] == "skipped"
++    assert all(checks[name]["status"] == "passed" for name in ("structure", "range", "gather"))
++
++
++@pytest.mark.parametrize("candidate,failed_check", [
++    (torch.tensor([0, 0]), "gather"),
++    (torch.tensor([3, -1]), "range"),
++    (torch.tensor([[1], [2]]), "structure"),
++    (torch.tensor([1, 2], dtype=torch.int32), "structure"),
++])
++def test_argmax_rejects_wrong_values_range_shape_and_dtype(candidate, failed_check):
++    x = torch.tensor([[1, 5, 2], [1, 3, 9]])
++    golden = torch.argmax(x, dim=-1)
++    result = RelativeErrorChecker().check(candidate, golden, dtype="int64", threshold=0, ignore_indices=[0])
++    result = apply_index_checks(result, _argmax_spec(), {"input": x}, {"dim": -1}, candidate, golden)
++    assert not result.passed
++    assert result.output_results[0].to_dict()["checks"][failed_check]["status"] == "failed"
++
++
++def test_argmax_scalar_and_tie_equivalent_index():
++    for x, indices in [(torch.tensor(3.), torch.tensor(0)),
++                       (torch.tensor([2, 5, 5]), torch.tensor(2))]:
++        golden = torch.argmax(x, dim=-1)
++        result = RelativeErrorChecker().check(indices, golden, dtype="int64", threshold=0, ignore_indices=[0])
++        result = apply_index_checks(result, _argmax_spec(), {"input": x}, {"dim": -1}, indices, golden)
++        assert result.passed
++
++
++def test_all_skipped_outputs_need_complete_declarations_and_no_comparison_error():
++    x = torch.tensor([1., 2.])
++    indices = torch.tensor(1)
++    checker = RelativeErrorChecker()
++    for op, outputs, error in [(_Op([_Out("indices")]), indices, None),
++                               (_argmax_spec(), (indices, indices), None),
++                               (_argmax_spec(), indices, "shape mismatch")]:
++        result = checker.check(outputs, indices, dtype="int64", threshold=0, ignore_indices=[0])
++        if error:
++            result.error_msg = error
++        result = apply_index_checks(result, op, {"input": x}, {"dim": 0}, outputs, indices)
++        assert not result.passed

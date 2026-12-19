@@ -1,0 +1,64 @@
+# Local machine configuration (copy from the checked-in example template)
+control_plane/config/experiment.json
+
+# Generated experiment artifacts and evaluation results
+artifacts/
+memory_data/
+solution_data/
+pass_data/
+workspaces/
+results/
+outputs/
+logs/
+traces/
+.claude/
+
+# Python caches and local tooling state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+cannbench_state/
+.codex-ssh-deps/
+.cannbench-reference/
+
+# Runtime logs, traces, and temporary files
+*.log
+*.trace
+*.stderr
+*.stdout
+*.tmp
+*.temp
+*.pid
+core.*
+fusion_result.json
+
+# Nested build prodmcts and compiler output
+**/build/
+**/build_out/
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/compile_commands.json
+*.o
+*.obj
+*.so
+*.a
+*.run
+*.bin
+**/kernel_meta/
+*.zip
+*.manifest.json
+
+# Editor, backup, and OS files
+.claude/settings.json.bak
+*.bak
+*.swp
+*.swo
+.DS_Store
+._*
+
+# User-supplied upstream references; do not commit generated copies
+/kernelbench_eval/task_specs/*.json

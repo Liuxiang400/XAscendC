@@ -1,0 +1,1 @@
+../quantization/kernel_operator_ascend_quant_intf.h
